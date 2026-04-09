@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-neutral-800 bg-white antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Bouton principal vert */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary-600 text-white font-semibold rounded-xl
+           hover:bg-primary-700 active:bg-primary-800 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed shadow-green hover:shadow-lg;
+  }
+
+  /* Bouton outline vert */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-primary-600 text-primary-600 font-semibold rounded-xl
+           hover:bg-primary-50 active:bg-primary-100 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  /* Section standard */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Container */
+  .container-site {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Titre de section */
+  .section-title {
+    @apply text-3xl md:text-4xl font-display font-bold text-neutral-900 leading-tight;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden;
+  }
+
+  /* Badge ouvert */
+  .badge-open {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 bg-primary-100 text-primary-700 text-sm font-semibold rounded-full;
+  }
+
+  /* Badge fermé */
+  .badge-closed {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 bg-red-100 text-red-600 text-sm font-semibold rounded-full;
+  }
+
+  /* Étoile */
+  .star {
+    @apply text-amber-400 text-lg;
+  }
+}
+
+/* Animations au scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Calendly iframe */
+.calendly-iframe {
+  min-width: 320px;
+  height: 700px;
+  border: none;
+}
+
+@media (max-width: 640px) {
+  .calendly-iframe {
+    height: 600px;
+  }
+}
+
+/* FAQ accordion */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
